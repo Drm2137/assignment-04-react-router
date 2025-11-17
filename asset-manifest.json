@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/assignment-04-react-router/static/css/main.122c3a22.css",
+    "main.js": "/assignment-04-react-router/static/js/main.ad4abe9e.js",
+    "index.html": "/assignment-04-react-router/index.html",
+    "main.122c3a22.css.map": "/assignment-04-react-router/static/css/main.122c3a22.css.map",
+    "main.ad4abe9e.js.map": "/assignment-04-react-router/static/js/main.ad4abe9e.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.122c3a22.css",
+    "static/js/main.ad4abe9e.js"
+  ]
+}
