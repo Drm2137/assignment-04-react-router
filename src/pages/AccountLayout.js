@@ -3,41 +3,31 @@ import React from "react";
 import { NavLink, Outlet } from "react-router-dom";
 
 function AccountLayout() {
-  const subLinkStyle = {
-    marginRight: "1rem",
-    textDecoration: "none",
-  };
-
-  const activeSubStyle = {
-    fontWeight: "bold",
-    textDecoration: "underline",
-  };
+  const tabStyle = ({ isActive }) => ({
+    marginRight: "1.5rem",
+    textDecoration: isActive ? "underline" : "none",
+    color: isActive ? "var(--accent)" : "var(--text-muted)",
+    fontWeight: isActive ? "bold" : "normal",
+    fontSize: "1rem",
+    cursor: "pointer",
+  });
 
   return (
     <section>
       <h1>Account</h1>
       <p>Manage your account details and settings.</p>
 
-      <nav style={{ marginBottom: "1rem" }}>
-        <NavLink
-          to="profile"
-          style={({ isActive }) =>
-            isActive ? { ...subLinkStyle, ...activeSubStyle } : subLinkStyle
-          }
-        >
+      <div style={{ marginBottom: "1rem" }}>
+        <NavLink to="profile" style={tabStyle}>
           Profile
         </NavLink>
-        <NavLink
-          to="settings"
-          style={({ isActive }) =>
-            isActive ? { ...subLinkStyle, ...activeSubStyle } : subLinkStyle
-          }
-        >
+
+        <NavLink to="settings" style={tabStyle}>
           Settings
         </NavLink>
-      </nav>
+      </div>
 
-      {/* Nested routes render here */}
+      {/* This renders Profile or Settings depending on the tab */}
       <Outlet />
     </section>
   );

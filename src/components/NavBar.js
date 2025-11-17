@@ -1,17 +1,20 @@
 // src/components/NavBar.js
-import React from "react";
+import React, { useContext } from "react";
 import { NavLink } from "react-router-dom";
+import { UserSettingsContext } from "../context/UserSettingsContext";
 
-function NavBar({ theme, onToggleTheme }) {
-  const makeLinkClass = ({ isActive }) =>
-    "nav-link" + (isActive ? " nav-link-active" : "");
+function NavBar() {
+  const { theme, setTheme } = useContext(UserSettingsContext);
 
   const isDark = theme === "dark";
+  const toggleTheme = () => setTheme(isDark ? "light" : "dark");
+
+  const makeLinkClass = ({ isActive }) =>
+    "nav-link" + (isActive ? " nav-link-active" : "");
 
   return (
     <header className="navbar">
       <div className="nav-inner">
-        {/* Left: brand + main links */}
         <div className="nav-left">
           <span className="nav-brand-dot" />
           <span>CSCI 6333 · React SPA</span>
@@ -35,19 +38,13 @@ function NavBar({ theme, onToggleTheme }) {
           </nav>
         </div>
 
-        {/* Right: your info + theme toggle */}
         <div className="nav-right">
           <div className="nav-student">
             <strong>Mohana Akhil Verma Kalidindi</strong>
             <div>B00123710 · Assignment 4</div>
           </div>
 
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={onToggleTheme}
-            aria-label="Toggle color theme"
-          >
+          <button className="theme-toggle" onClick={toggleTheme}>
             <div className="theme-toggle-pill">
               <div className="theme-toggle-thumb" />
             </div>
